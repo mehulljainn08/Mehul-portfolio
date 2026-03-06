@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #f5a623;
+  --gold-dim: rgba(245, 166, 35, 0.6);
+  --gold-glow: rgba(245, 166, 35, 0.1);
+  --bg: #08080c;
+  --bg2: #0f0f16;
+  --surface: #12121a;
+  --cream: #f0ede8;
+  --muted: #7a7570;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+@layer components {
+  .section-num {
+    @apply font-mono text-[0.68rem] tracking-[0.2em] uppercase text-[#f5a623] mb-2;
+  }
+  .section-title {
+    @apply font-playfair text-[clamp(2rem,4vw,2.8rem)] font-bold text-[#f0ede8] leading-tight tracking-tight;
+  }
+  .section-title em {
+    @apply italic text-[#f5a623] not-italic;
+    font-style: italic !important;
+  }
+  .tag {
+    @apply font-mono text-[0.58rem] tracking-[0.1em] uppercase px-2 py-1
+           bg-[rgba(245,166,35,0.06)] border border-[rgba(245,166,35,0.15)] text-[#f5a623];
+  }
+  .btn-primary {
+    @apply font-mono text-[0.72rem] tracking-[0.12em] uppercase px-8 py-3.5
+           bg-[#f5a623] text-[#08080c] font-medium
+           transition-all duration-200 hover:bg-[#f0ede8] hover:-translate-y-0.5
+           inline-block;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-ghost {
+    @apply font-mono text-[0.72rem] tracking-[0.12em] uppercase px-8 py-3.5
+           border border-[rgba(245,166,35,0.2)] text-[#7a7570]
+           transition-all duration-200 hover:border-[#f5a623] hover:text-[#f5a623]
+           inline-block;
+  }
+}
+
+/* Noise grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #f5a623 0%, #f0ede8 50%, #f5a623 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-x 6s ease infinite;
+}
+
+@keyframes gradient-x {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.glow-line {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
